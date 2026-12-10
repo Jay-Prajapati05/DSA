@@ -106,7 +106,7 @@ python new.py hashing easy two_sum
 
 | # | Problem | Platform | Difficulty | Pattern | Date |
 |---|---------|----------|:----------:|---------|------|
-| 1 | [Two Sum](03_hashing/easy/two_sum.py) | LeetCode #1 | Easy | Hashing | 2026-11-12 |
+
 
 ## 🗺️ Roadmap
 
