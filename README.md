@@ -86,7 +86,7 @@ python new.py hashing easy two_sum
 
 | Topic | Easy | Medium | Hard | Total |
 |-------|:----:|:------:|:----:|:-----:|
-| Arrays | 3 | 1 | 0 | 4 |
+| Arrays | 4 | 2 | 0 | 6 |
 | Strings | 0 | 0 | 0 | 0 |
 | Hashing | 0 | 0 | 0 | 0 |
 | Two Pointers | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **3** | **1** | **0** | **4** |
+| **Total** | **4** | **2** | **0** | **6** |
 
 ## 📚 Problem Index
 
@@ -110,7 +110,8 @@ python new.py hashing easy two_sum
 | 2 | [Best Time to Buy and Sell Stock](01_arrays/easy/best_time_to_buy_and_sell_stock.py) | LeetCode #121 | Easy | One Pass | 2026-12-10 |
 | 3 | [Move Zeroes](01_arrays/easy/move_zeroes.py) | LeetCode #283 | Easy | Two Pointers | 2026-12-11 |
 | 4 | [Maximum Subarray](01_arrays/medium/maximum_subarray.py) | LeetCode #53 | Medium | Kadane's | 2026-12-11 |
-
+| 5 | [Merge Sorted Array](01_arrays/easy/merge_sorted_array.py) | LeetCode #88 | Easy | Two Pointers | 2026-12-12 |
+| 6 | [Product of Array Except Self](01_arrays/medium/product_of_array_except_self.py) | LeetCode #238 | Medium | Prefix / Suffix | 2026-12-12 |
 ## 🗺️ Roadmap
 
 - [ ] Week 1: Arrays
