@@ -86,7 +86,7 @@ python new.py hashing easy two_sum
 
 | Topic | Easy | Medium | Hard | Total |
 |-------|:----:|:------:|:----:|:-----:|
-| Arrays | 4 | 2 | 0 | 6 |
+| Arrays | 5 | 3 | 0 | 8 |
 | Strings | 0 | 0 | 0 | 0 |
 | Hashing | 0 | 0 | 0 | 0 |
 | Two Pointers | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **4** | **2** | **0** | **6** |
+| **Total** | **5** | **3** | **0** | **8** |
 
 ## 📚 Problem Index
 
@@ -112,6 +112,8 @@ python new.py hashing easy two_sum
 | 4 | [Maximum Subarray](01_arrays/medium/maximum_subarray.py) | LeetCode #53 | Medium | Kadane's | 2026-12-11 |
 | 5 | [Merge Sorted Array](01_arrays/easy/merge_sorted_array.py) | LeetCode #88 | Easy | Two Pointers | 2026-12-12 |
 | 6 | [Product of Array Except Self](01_arrays/medium/product_of_array_except_self.py) | LeetCode #238 | Medium | Prefix / Suffix | 2026-12-12 |
+| 7 | [Remove Duplicates from Sorted Array](01_arrays/easy/remove_duplicates_from_sorted_array.py) | LeetCode #26 | Easy | Two Pointers | 2026-12-13 |
+| 8 | [Rotate Array](01_arrays/medium/rotate_array.py) | LeetCode #189 | Medium | Array Reversal | 2026-12-13 |
 ## 🗺️ Roadmap
 
 - [ ] Week 1: Arrays
