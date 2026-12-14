@@ -87,8 +87,8 @@ python new.py hashing easy two_sum
 | Topic | Easy | Medium | Hard | Total |
 |-------|:----:|:------:|:----:|:-----:|
 | Arrays | 5 | 3 | 0 | 8 |
-| Strings | 0 | 0 | 0 | 0 |
-| Hashing | 0 | 0 | 0 | 0 |
+| Strings | 1 | 0 | 0 | 1 |
+| Hashing | 1 | 0 | 0 | 1 |
 | Two Pointers | 0 | 0 | 0 | 0 |
 | Sliding Window | 0 | 0 | 0 | 0 |
 | Binary Search | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **5** | **3** | **0** | **8** |
+| **Total** | **7** | **3** | **0** | **10** |
 
 ## 📚 Problem Index
 
