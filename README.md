@@ -87,8 +87,8 @@ python new.py hashing easy two_sum
 | Topic | Easy | Medium | Hard | Total |
 |-------|:----:|:------:|:----:|:-----:|
 | Arrays | 5 | 3 | 0 | 8 |
-| Strings | 1 | 0 | 0 | 1 |
-| Hashing | 1 | 0 | 0 | 1 |
+| Strings | 2 | 0 | 0 | 2 |
+| Hashing | 1 | 1 | 0 | 2 |
 | Two Pointers | 0 | 0 | 0 | 0 |
 | Sliding Window | 0 | 0 | 0 | 0 |
 | Binary Search | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **7** | **3** | **0** | **10** |
+| **Total** | **8** | **4** | **0** | **12** |
 
 ## 📚 Problem Index
 
@@ -114,8 +114,11 @@ python new.py hashing easy two_sum
 | 6 | [Product of Array Except Self](01_arrays/medium/product_of_array_except_self.py) | LeetCode #238 | Medium | Prefix / Suffix | 2026-12-12 |
 | 7 | [Remove Duplicates from Sorted Array](01_arrays/easy/remove_duplicates_from_sorted_array.py) | LeetCode #26 | Easy | Two Pointers | 2026-12-13 |
 | 8 | [Rotate Array](01_arrays/medium/rotate_array.py) | LeetCode #189 | Medium | Array Reversal | 2026-12-13 |
+| 9 | [Valid Anagram](02_strings/easy/valid_anagram.py) | LeetCode #242 | Easy | Hashing | 2026-12-14 |
+| 10 | [Two Sum](03_hashing/easy/two_sum.py) | LeetCode #1 | Easy | Hashing | 2026-12-14 |
+| 11 | [Valid Palindrome](02_strings/easy/valid_palindrome.py) | LeetCode #125 | Easy | Two Pointers | 2026-12-15 |
+| 12 | [Group Anagrams](03_hashing/medium/group_anagrams.py) | LeetCode #49 | Medium | Hashing | 2026-12-15 |
 ## 🗺️ Roadmap
-
 - [ ] Week 1: Arrays
 - [ ] Week 2: Strings + Hashing
 - [ ] Week 3: Two Pointers + Sliding Window
