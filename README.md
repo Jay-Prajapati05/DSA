@@ -87,8 +87,8 @@ python new.py hashing easy two_sum
 | Topic | Easy | Medium | Hard | Total |
 |-------|:----:|:------:|:----:|:-----:|
 | Arrays | 5 | 3 | 0 | 8 |
-| Strings | 2 | 0 | 0 | 2 |
-| Hashing | 1 | 1 | 0 | 2 |
+| Strings | 3 | 0 | 0 | 3 |
+| Hashing | 1 | 2 | 0 | 3 |
 | Two Pointers | 0 | 0 | 0 | 0 |
 | Sliding Window | 0 | 0 | 0 | 0 |
 | Binary Search | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **8** | **4** | **0** | **12** |
+| **Total** | **9** | **5** | **0** | **14** |
 
 ## 📚 Problem Index
 
@@ -118,9 +118,11 @@ python new.py hashing easy two_sum
 | 10 | [Two Sum](03_hashing/easy/two_sum.py) | LeetCode #1 | Easy | Hashing | 2026-12-14 |
 | 11 | [Valid Palindrome](02_strings/easy/valid_palindrome.py) | LeetCode #125 | Easy | Two Pointers | 2026-12-15 |
 | 12 | [Group Anagrams](03_hashing/medium/group_anagrams.py) | LeetCode #49 | Medium | Hashing | 2026-12-15 |
+| 13 | [Longest Common Prefix](02_strings/easy/longest_common_prefix.py) | LeetCode #14 | Easy | Prefix Shrinking | 2026-12-16 |
+| 14 | [Top K Frequent Elements](03_hashing/medium/top_k_frequent_elements.py) | LeetCode #347 | Medium | Hashing + Bucket Sort | 2026-12-16 |
 ## 🗺️ Roadmap
-- [ ] Week 1: Arrays
-- [ ] Week 2: Strings + Hashing
+- [x] Week 1: Arrays
+- [x] Week 2: Strings + Hashing
 - [ ] Week 3: Two Pointers + Sliding Window
 - [ ] Week 4: Binary Search
 - [ ] Week 5: Linked List
