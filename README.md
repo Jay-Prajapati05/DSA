@@ -89,7 +89,7 @@ python new.py hashing easy two_sum
 | Arrays | 5 | 3 | 0 | 8 |
 | Strings | 3 | 0 | 0 | 3 |
 | Hashing | 1 | 2 | 0 | 3 |
-| Two Pointers | 0 | 0 | 0 | 0 |
+| Two Pointers | 1 | 1 | 0 | 0 |
 | Sliding Window | 0 | 0 | 0 | 0 |
 | Binary Search | 0 | 0 | 0 | 0 |
 | Linked List | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **9** | **5** | **0** | **14** |
+| **Total** | **10** | **6** | **0** | **16** |
 
 ## 📚 Problem Index
 
@@ -120,6 +120,8 @@ python new.py hashing easy two_sum
 | 12 | [Group Anagrams](03_hashing/medium/group_anagrams.py) | LeetCode #49 | Medium | Hashing | 2026-12-15 |
 | 13 | [Longest Common Prefix](02_strings/easy/longest_common_prefix.py) | LeetCode #14 | Easy | Prefix Shrinking | 2026-12-16 |
 | 14 | [Top K Frequent Elements](03_hashing/medium/top_k_frequent_elements.py) | LeetCode #347 | Medium | Hashing + Bucket Sort | 2026-12-16 |
+| 15 | [Squares of a Sorted Array](04_two_pointers/easy/squares_of_a_sorted_array.py) | LeetCode #977 | Easy | Two Pointers | 2026-12-17 |
+| 16 | [Two Sum II - Input Array Is Sorted](04_two_pointers/medium/two_sum_ii_input_array_is_sorted.py) | LeetCode #167 | Medium | Two Pointers | 2026-12-17 |
 ## 🗺️ Roadmap
 - [x] Week 1: Arrays
 - [x] Week 2: Strings + Hashing
