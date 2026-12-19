@@ -89,8 +89,8 @@ python new.py hashing easy two_sum
 | Arrays | 5 | 3 | 0 | 8 |
 | Strings | 3 | 0 | 0 | 3 |
 | Hashing | 1 | 2 | 0 | 3 |
-| Two Pointers | 1 | 3 | 0 | 0 |
-| Sliding Window | 0 | 0 | 0 | 0 |
+| Two Pointers | 1 | 3 | 0 | 4 |
+| Sliding Window | 1 | 1 | 0 | 2 |
 | Binary Search | 0 | 0 | 0 | 0 |
 | Linked List | 0 | 0 | 0 | 0 |
 | Stack / Queue | 0 | 0 | 0 | 0 |
@@ -100,7 +100,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **10** | **8** | **0** | **18** |
+| **Total** | **11** | **9** | **0** | **20** |
 
 ## 📚 Problem Index
 
@@ -124,6 +124,8 @@ python new.py hashing easy two_sum
 | 16 | [Two Sum II - Input Array Is Sorted](04_two_pointers/medium/two_sum_ii_input_array_is_sorted.py) | LeetCode #167 | Medium | Two Pointers | 2026-12-17 |
 | 17 | [Container With Most Water](04_two_pointers/medium/container_with_most_water.py) | LeetCode #11 | Medium | Two Pointers | 2026-12-18 |
 | 18 | [3Sum](04_two_pointers/medium/3sum.py) | LeetCode #15 | Medium | Sort + Two Pointers | 2026-12-18 |
+| 19 | [Maximum Average Subarray I](05_sliding_window/easy/maximum_average_subarray_i.py) | LeetCode #643 | Easy | Sliding Window | 2026-12-19 |
+| 20 | [Longest Substring Without Repeating Characters](05_sliding_window/medium/longest_substring_without_repeating_characters.py) | LeetCode #3 | Medium | Sliding Window + Set | 2026-12-19 |
 ## 🗺️ Roadmap
 - [x] Week 1: Arrays
 - [x] Week 2: Strings + Hashing
