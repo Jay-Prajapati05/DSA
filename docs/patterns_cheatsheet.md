@@ -1,0 +1,251 @@
+# 🧩 DSA Patterns Cheatsheet
+
+Quick revision notes. For every pattern: **when to use it**, **the idea**, **a template**, and the solved problems from this repo.
+Add a new pattern here after you learn one.
+
+## ⚡ Quick Lookup: if the question says this, use this pattern
+
+| The question says | Pattern |
+|---|---|
+| duplicate / "have I seen this before?" | Set |
+| count / frequency / anagram | Frequency count (dict) |
+| pair with a target sum in an unsorted array | Complement lookup |
+| group items together | Group by key |
+| "top k" / most frequent | Bucket sort by frequency |
+| sorted array + pair / sum | Two pointers (both ends) |
+| in-place change, keep the order | Read / Write pointers |
+| palindrome / symmetry | Two pointers (both ends) |
+| area or limit decided by the shorter side | Move the shorter side |
+| merge two sorted arrays in-place | Fill from the back |
+| triplets with a target sum | Sort + fix one + two pointers |
+| maximum subarray sum | Kadane's Algorithm |
+| "except self" / product of left and right | Prefix / Suffix |
+| rotate an array in-place | Reversal trick |
+| common prefix | Prefix shrinking |
+| contiguous subarray of size k | Fixed sliding window |
+| longest substring with a condition | Variable sliding window |
+
+---
+
+## 1. Hashing
+
+### 1.1 Set: "have I seen this before?"
+- **When:** duplicate check
+- **Idea:** store seen elements in a set, lookup is O(1)
+- **Problems:** [Contains Duplicate](../01_arrays/easy/contains_duplicate.py)
+
+```python
+seen = set()
+for x in nums:
+    if x in seen:
+        return True
+    seen.add(x)
+```
+
+### 1.2 Frequency count (dict)
+- **When:** you need to count characters or numbers
+- **Idea:** `count[x] = count.get(x, 0) + 1`
+- **Problems:** [Valid Anagram](../02_strings/easy/valid_anagram.py), [Top K Frequent Elements](../03_hashing/medium/top_k_frequent_elements.py)
+
+```python
+count = {}
+for x in items:
+    count[x] = count.get(x, 0) + 1
+```
+
+### 1.3 Complement lookup
+- **When:** two numbers in an unsorted array must add up to a target
+- **Idea:** store `value -> index` in a dict. Check "what do I need?" (`target - num`) first, then insert the current number
+- **Problems:** [Two Sum](../03_hashing/easy/two_sum.py)
+
+```python
+seen = {}
+for i, num in enumerate(nums):
+    need = target - num
+    if need in seen:
+        return [seen[need], i]
+    seen[num] = i
+```
+
+### 1.4 Group by key
+- **When:** group items that share a common "signature"
+- **Idea:** anagrams become the same string after sorting (`eat`, `tea` -> `aet`), so use it as the dict key
+- **Problems:** [Group Anagrams](../03_hashing/medium/group_anagrams.py)
+
+```python
+groups = {}
+for word in strs:
+    key = "".join(sorted(word))
+    groups.setdefault(key, []).append(word)
+```
+
+### 1.5 Bucket sort by frequency
+- **When:** "top k frequent"
+- **Idea:** list index = frequency. Walk from the highest index down and stop when you have k elements. O(n)
+- **Problems:** [Top K Frequent Elements](../03_hashing/medium/top_k_frequent_elements.py)
+
+```python
+buckets = [[] for _ in range(len(nums) + 1)]
+for num, freq in count.items():
+    buckets[freq].append(num)
+```
+
+---
+
+## 2. Arrays
+
+### 2.1 One pass: track the minimum so far
+- **When:** "buy first, sell later" type questions
+- **Idea:** remember `min_price`, and at every price do `profit = max(profit, price - min_price)`
+- **Problems:** [Best Time to Buy and Sell Stock](../01_arrays/easy/best_time_to_buy_and_sell_stock.py)
+
+### 2.2 Kadane's Algorithm
+- **When:** maximum sum of a contiguous subarray
+- **Idea:** at every number you have two options: extend the previous subarray, or start a new one
+- **Mistake to avoid:** do not start `best` at 0 (it fails when all numbers are negative)
+- **Problems:** [Maximum Subarray](../01_arrays/medium/maximum_subarray.py)
+
+```python
+current = best = nums[0]
+for num in nums[1:]:
+    current = max(num, current + num)
+    best = max(best, current)
+```
+
+### 2.3 Prefix / Suffix
+- **When:** "product except self", or any left-side and right-side sum or product
+- **Idea:** first pass stores the left products, second pass multiplies in the right products. Save into `result[i]` first, then multiply by `nums[i]`
+- **Problems:** [Product of Array Except Self](../01_arrays/medium/product_of_array_except_self.py)
+
+### 2.4 Reversal trick
+- **When:** rotate an array in-place
+- **Idea:** `k %= n`, reverse the whole array, reverse the first k, reverse the rest
+- **Problems:** [Rotate Array](../01_arrays/medium/rotate_array.py)
+
+---
+
+## 3. Two Pointers
+
+### 3.1 Read / Write pointers (same direction)
+- **When:** change an array in-place and keep the order
+- **Idea:** `read` looks at every element, `write` marks where the next kept element goes
+- **Problems:** [Move Zeroes](../01_arrays/easy/move_zeroes.py), [Remove Duplicates from Sorted Array](../01_arrays/easy/remove_duplicates_from_sorted_array.py)
+
+```python
+write = 0
+for read in range(len(nums)):
+    if nums[read] != 0:                      # the "keep this one" condition
+        nums[write], nums[read] = nums[read], nums[write]
+        write += 1
+```
+
+### 3.2 Both ends (opposite direction)
+- **When:** palindromes, pairs in a sorted array
+- **Idea:** `left = 0`, `right = n - 1`, `while left < right`
+- **Sorted sum rule:** sum too small -> `left += 1`, sum too big -> `right -= 1`
+- **Problems:** [Valid Palindrome](../02_strings/easy/valid_palindrome.py), [Two Sum II](../04_two_pointers/medium/two_sum_ii_input_array_is_sorted.py), [Squares of a Sorted Array](../04_two_pointers/easy/squares_of_a_sorted_array.py)
+
+### 3.3 Move the shorter side
+- **When:** the area or limit is decided by the shorter side
+- **Idea:** always move the pointer at the shorter line inward. Moving the taller one can never increase the area
+- **Problems:** [Container With Most Water](../04_two_pointers/medium/container_with_most_water.py)
+
+### 3.4 Fill the result from the back
+- **When:** the biggest element is found first, or an in-place merge where filling from the front would overwrite data
+- **Mistakes to avoid:** loop on `while j >= 0` (not `j > 0`), and check `i >= 0` before reading `nums1[i]`
+- **Problems:** [Merge Sorted Array](../01_arrays/easy/merge_sorted_array.py), [Squares of a Sorted Array](../04_two_pointers/easy/squares_of_a_sorted_array.py)
+
+```python
+i, j, k = m - 1, n - 1, m + n - 1
+while j >= 0:
+    if i >= 0 and nums1[i] > nums2[j]:
+        nums1[k] = nums1[i]
+        i -= 1
+    else:
+        nums1[k] = nums2[j]
+        j -= 1
+    k -= 1
+```
+
+### 3.5 Sort + fix one + two pointers
+- **When:** k-sum problems, triplets
+- **Idea:** sort, fix one number, run the Two Sum II pattern on the rest, and skip duplicates
+- **Problems:** [3Sum](../04_two_pointers/medium/3sum.py)
+
+```python
+nums.sort()
+for i in range(len(nums) - 2):
+    if i > 0 and nums[i] == nums[i - 1]:
+        continue                              # skip duplicate values of i
+    left, right = i + 1, len(nums) - 1
+    while left < right:
+        total = nums[i] + nums[left] + nums[right]
+        # total == 0: save it, move both pointers, skip repeated values
+        # total < 0: left += 1   |   total > 0: right -= 1
+```
+
+---
+
+## 4. Strings
+
+### 4.1 Prefix shrinking
+- **When:** longest common prefix
+- **Idea:** take the first word as the prefix, and while a word does not start with it, drop the last character of the prefix
+- **Problems:** [Longest Common Prefix](../02_strings/easy/longest_common_prefix.py)
+
+```python
+prefix = strs[0]
+for word in strs[1:]:
+    while not word.startswith(prefix):
+        prefix = prefix[:-1]
+```
+
+---
+
+## 5. Sliding Window
+
+### 5.1 Fixed size
+- **When:** a subarray of exactly size `k`
+- **Idea:** add the new element, remove the old one (`nums[i - k]`)
+- **Problems:** [Maximum Average Subarray I](../05_sliding_window/easy/maximum_average_subarray_i.py)
+
+```python
+window_sum = sum(nums[:k])
+best = window_sum
+for i in range(k, len(nums)):
+    window_sum += nums[i] - nums[i - k]
+    best = max(best, window_sum)
+```
+
+### 5.2 Variable size (with a set)
+- **When:** longest substring that satisfies a condition (for example, no repeats)
+- **Idea:** expand with `right`, and when the condition breaks, shrink with `left` (use `while`, not `if`)
+- **Problems:** [Longest Substring Without Repeating Characters](../05_sliding_window/medium/longest_substring_without_repeating_characters.py)
+
+```python
+seen = set()
+left = 0
+for right in range(len(s)):
+    while s[right] in seen:
+        seen.remove(s[left])
+        left += 1
+    seen.add(s[right])
+    best = max(best, right - left + 1)
+```
+
+---
+
+## 📅 Day-wise Summary
+
+| Day | Problems | Pattern |
+|---|---|---|
+| 1 | Contains Duplicate, Best Time to Buy and Sell Stock | Set, One pass |
+| 2 | Move Zeroes, Maximum Subarray | Read/Write pointers, Kadane's |
+| 3 | Merge Sorted Array, Product of Array Except Self | Fill from the back, Prefix/Suffix |
+| 4 | Remove Duplicates from Sorted Array, Rotate Array | Read/Write pointers, Reversal trick |
+| 5 | Valid Anagram, Two Sum | Frequency count, Complement lookup |
+| 6 | Valid Palindrome, Group Anagrams | Both ends, Group by key |
+| 7 | Longest Common Prefix, Top K Frequent Elements | Prefix shrinking, Bucket sort |
+| 8 | Squares of a Sorted Array, Two Sum II | Both ends, Fill from the back |
+| 9 | Container With Most Water, 3Sum | Move the shorter side, Sort + fix one |
+| 10 | Maximum Average Subarray I, Longest Substring Without Repeating Characters | Fixed window, Variable window |
