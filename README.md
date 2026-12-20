@@ -21,8 +21,7 @@ DSA/
 ├── templates/
 │   └── solution_template.py
 ├── docs/
-│   ├── patterns_cheatsheet.md
-│   └── revision_list.md
+│   └── patterns_cheatsheet.md
 ├── 01_arrays/        (easy | medium | hard)
 ├── 02_strings/
 ├── 03_hashing/
@@ -142,8 +141,8 @@ python new.py hashing easy two_sum
 
 ## 🔁 Revision Strategy
 
-Hard or tricky problems are added to `docs/revision_list.md` and re-solved after
-**1 day → 1 week → 1 month**.
+Tricky problems are noted in the "Notes / Mistakes" section of their file header.
+Every weekend, 3 of them are re-solved from scratch without looking at the solution.
 
 ## 🧾 Commit Convention
 
@@ -157,7 +156,6 @@ docs: update README progress table
 
 **Jay Prajapati**
 - GitHub: https://github.com/Jay-Prajapati05
-- LinkedIn: www.linkedin.com/in/
-jay-prajapati-022007433
+- LinkedIn: www.linkedin.com/in/jay-prajapati-022007433
 
 ⭐ If you find this repo useful, consider giving it a star!
