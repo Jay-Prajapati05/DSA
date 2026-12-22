@@ -233,6 +233,22 @@ for right in range(len(s)):
     best = max(best, right - left + 1)
 ```
 
+### 5.3 Variable size (with a sum)
+- **When:** shortest subarray whose sum is at least a target (all numbers positive)
+- **Idea:** expand with `right`, and while the sum is big enough, record the length and shrink with `left`
+- **Problems:** [Minimum Size Subarray Sum](../05_sliding_window/medium/minimum_size_subarray_sum.py)
+
+```python
+left = 0
+window_sum = 0
+best = float("inf")
+for right in range(len(nums)):
+    window_sum += nums[right]
+    while window_sum >= target:
+        best = min(best, right - left + 1)
+        window_sum -= nums[left]
+        left += 1
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -249,3 +265,4 @@ for right in range(len(s)):
 | 8 | Squares of a Sorted Array, Two Sum II | Both ends, Fill from the back |
 | 9 | Container With Most Water, 3Sum | Move the shorter side, Sort + fix one |
 | 10 | Maximum Average Subarray I, Longest Substring Without Repeating Characters | Fixed window, Variable window |
+| 11 | Minimum Size Subarray Sum | Variable window (sum) |
