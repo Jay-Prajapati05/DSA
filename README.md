@@ -89,7 +89,7 @@ python new.py hashing easy two_sum
 | Strings | 3 | 0 | 0 | 3 |
 | Hashing | 1 | 2 | 0 | 3 |
 | Two Pointers | 1 | 3 | 0 | 4 |
-| Sliding Window | 1 | 2 | 0 | 3 |
+| Sliding Window | 1 | 3 | 0 | 4 |
 | Binary Search | 0 | 0 | 0 | 0 |
 | Linked List | 0 | 0 | 0 | 0 |
 | Stack / Queue | 0 | 0 | 0 | 0 |
@@ -99,7 +99,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **11** | **10** | **0** | **21** |
+| **Total** | **11** | **11** | **0** | **22** |
 
 ## 📚 Problem Index
 
@@ -125,7 +125,8 @@ python new.py hashing easy two_sum
 | 18 | [3Sum](04_two_pointers/medium/3sum.py) | LeetCode #15 | Medium | Sort + Two Pointers | 2026-12-18 |
 | 19 | [Maximum Average Subarray I](05_sliding_window/easy/maximum_average_subarray_i.py) | LeetCode #643 | Easy | Sliding Window | 2026-12-19 |
 | 20 | [Longest Substring Without Repeating Characters](05_sliding_window/medium/longest_substring_without_repeating_characters.py) | LeetCode #3 | Medium | Sliding Window + Set | 2026-12-19 |
-| 21 | [Minimum Size Subarray Sum](05_sliding_window/medium/minimum_size_subarray_sum.py) | LeetCode #209 | Medium | Sliding Window (Sum) | 2026-12-21 |
+| 21 | [Minimum Size Subarray Sum](05_sliding_window/medium/minimum_size_subarray_sum.py) | LeetCode #209 | Medium | Sliding Window (Sum) | 2026-12-22 |
+| 22 | [Permutation in String](05_sliding_window/medium/permutation_in_string.py) | LeetCode #567 | Medium | Sliding Window + Hashing | 2026-12-23 |
 
 ## 🗺️ Roadmap
 - [x] Week 1: Arrays
