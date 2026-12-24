@@ -24,7 +24,7 @@ Add a new pattern here after you learn one.
 | common prefix | Prefix shrinking |
 | contiguous subarray of size k | Fixed sliding window |
 | longest substring with a condition | Variable sliding window |
-
+| does s2 contain a permutation / anagram of s1 | Fixed window + frequency comparison |
 ---
 
 ## 1. Hashing
@@ -249,6 +249,23 @@ for right in range(len(nums)):
         window_sum -= nums[left]
         left += 1
 ```
+
+### 5.4 Fixed size window + frequency comparison
+- **When:** does a string contain a permutation / anagram of another string?
+- **Idea:** slide a window of size `len(s1)` over `s2`, keep letter counts of the window, and compare them with the counts of `s1`
+- **Problems:** [Permutation in String](../05_sliding_window/medium/permutation_in_string.py)
+
+```python
+s1_count = [0] * 26
+window = [0] * 26
+
+for i in range(len(s1), len(s2)):
+    window[ord(s2[i]) - ord("a")] += 1
+    window[ord(s2[i - len(s1)]) - ord("a")] -= 1
+    if s1_count == window:
+        return True
+```
+
 ---
 
 ## 📅 Day-wise Summary
@@ -266,3 +283,4 @@ for right in range(len(nums)):
 | 9 | Container With Most Water, 3Sum | Move the shorter side, Sort + fix one |
 | 10 | Maximum Average Subarray I, Longest Substring Without Repeating Characters | Fixed window, Variable window |
 | 11 | Minimum Size Subarray Sum | Variable window (sum) |
+| 12 | Permutation in String | Fixed window + frequency count |
