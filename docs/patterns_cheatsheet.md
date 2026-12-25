@@ -25,6 +25,8 @@ Add a new pattern here after you learn one.
 | contiguous subarray of size k | Fixed sliding window |
 | longest substring with a condition | Variable sliding window |
 | does s2 contain a permutation / anagram of s1 | Fixed window + frequency comparison |
+| sorted array + find an element / O(log n) required | Binary search |
+| where should a value be inserted in a sorted array | Binary search, return left |
 ---
 
 ## 1. Hashing
@@ -268,6 +270,47 @@ for i in range(len(s1), len(s2)):
 
 ---
 
+## 6. Binary Search
+
+### 6.1 Classic binary search
+- **When:** the array is sorted and you must find an element in O(log n)
+- **Idea:** check the middle, then throw away the half that cannot contain the target
+- **Mistakes to avoid:** use `left <= right`, and move to `mid + 1` or `mid - 1` (never `mid`)
+- **Problems:** [Binary Search](../06_binary_search/easy/binary_search.py)
+
+```python
+left, right = 0, len(nums) - 1
+while left <= right:
+    mid = left + (right - left) // 2
+    if nums[mid] == target:
+        return mid
+    elif nums[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+return -1
+```
+
+### 6.2 Insert position (return `left`)
+- **When:** find where a value should be inserted in a sorted array
+- **Idea:** run the classic binary search; if the target is not found, `left` is the insert position after the loop ends
+- **Problems:** [Search Insert Position](../06_binary_search/easy/search_insert_position.py)
+
+```python
+left, right = 0, len(nums) - 1
+while left <= right:
+    mid = left + (right - left) // 2
+    if nums[mid] == target:
+        return mid
+    elif nums[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+return left
+```
+
+---
+
 ## 📅 Day-wise Summary
 
 | Day | Problems | Pattern |
@@ -284,3 +327,5 @@ for i in range(len(s1), len(s2)):
 | 10 | Maximum Average Subarray I, Longest Substring Without Repeating Characters | Fixed window, Variable window |
 | 11 | Minimum Size Subarray Sum | Variable window (sum) |
 | 12 | Permutation in String | Fixed window + frequency count |
+| 13 | Binary Search | Classic binary search |
+| 14 | Search Insert Position | Binary search (insert position) |
