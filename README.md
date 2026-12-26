@@ -90,7 +90,7 @@ python new.py hashing easy two_sum
 | Hashing | 1 | 2 | 0 | 3 |
 | Two Pointers | 1 | 3 | 0 | 4 |
 | Sliding Window | 1 | 3 | 0 | 4 |
-| Binary Search | 2 | 0 | 0 | 2 |
+| Binary Search | 3 | 0 | 0 | 3 |
 | Linked List | 0 | 0 | 0 | 0 |
 | Stack / Queue | 0 | 0 | 0 | 0 |
 | Recursion / Backtracking | 0 | 0 | 0 | 0 |
@@ -99,7 +99,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **13** | **11** | **0** | **24** |
+| **Total** | **14** | **11** | **0** | **25** |
 
 ## 📚 Problem Index
 
@@ -129,6 +129,7 @@ python new.py hashing easy two_sum
 | 22 | [Permutation in String](05_sliding_window/medium/permutation_in_string.py) | LeetCode #567 | Medium | Sliding Window + Hashing | 2026-12-23 |
 | 23 | [Binary Search](06_binary_search/easy/binary_search.py) | LeetCode #704 | Easy | Binary Search | 2026-12-24 |
 | 24 | [Search Insert Position](06_binary_search/easy/search_insert_position.py) | LeetCode #35 | Easy | Binary Search | 2026-12-25 |
+| 25 | [Sqrt(x)](06_binary_search/easy/sqrtx.py) | LeetCode #69 | Easy | Binary Search on Answer | 2026-12-26 |
 
 ## 🗺️ Roadmap
 - [x] Week 1: Arrays
