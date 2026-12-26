@@ -27,6 +27,7 @@ Add a new pattern here after you learn one.
 | does s2 contain a permutation / anagram of s1 | Fixed window + frequency comparison |
 | sorted array + find an element / O(log n) required | Binary search |
 | where should a value be inserted in a sorted array | Binary search, return left |
+| find the biggest / smallest value that satisfies a condition (no array given) | Binary search on the answer |
 ---
 
 ## 1. Hashing
@@ -308,7 +309,24 @@ while left <= right:
         right = mid - 1
 return left
 ```
+### 6.3 Binary search on the answer
+- **When:** there is no array to search, but the answer lies in a range and a yes/no check flips from True to False (or the other way) at some point
+- **Idea:** binary search over the range of possible answers. When the check passes, save the answer and search for a better one; when it fails, shrink the other side
+- **Mistake to avoid:** save `answer` only when the check passes, and keep moving on
+- **Problems:** [Sqrt(x)](../06_binary_search/easy/sqrtx.py)
 
+```python
+left, right = 0, x
+answer = 0
+while left <= right:
+    mid = left + (right - left) // 2
+    if mid * mid <= x:        # the check: is mid a valid answer?
+        answer = mid
+        left = mid + 1        # look for a bigger valid answer
+    else:
+        right = mid - 1
+return answer
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -329,3 +347,4 @@ return left
 | 12 | Permutation in String | Fixed window + frequency count |
 | 13 | Binary Search | Classic binary search |
 | 14 | Search Insert Position | Binary search (insert position) |
+| 15 | Sqrt(x) | Binary search on the answer |
