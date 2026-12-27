@@ -29,6 +29,7 @@ Add a new pattern here after you learn one.
 | where should a value be inserted in a sorted array | Binary search, return left |
 | find the biggest / smallest value that satisfies a condition (no array given) | Binary search on the answer |
 ---
+| minimum or search in a rotated sorted array | Binary search, compare mid with right |
 
 ## 1. Hashing
 
@@ -327,6 +328,23 @@ while left <= right:
         right = mid - 1
 return answer
 ```
+
+### 6.4 Rotated sorted array (compare mid with right)
+- **When:** a sorted array was rotated, and you need its minimum (or a search) in O(log n)
+- **Idea:** at every step one half is sorted. Compare `nums[mid]` with `nums[right]` to know which half holds the drop point
+- **Mistakes to avoid:** use `while left < right` and `right = mid` (mid itself may be the answer); compare with `nums[right]`, not `nums[left]`
+- **Problems:** [Find Minimum in Rotated Sorted Array](../06_binary_search/medium/find_minimum_in_rotated_sorted_array.py)
+
+```python
+left, right = 0, len(nums) - 1
+while left < right:
+    mid = left + (right - left) // 2
+    if nums[mid] > nums[right]:
+        left = mid + 1        # drop point is on the right
+    else:
+        right = mid           # minimum is at mid or on the left
+return nums[left]
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -348,3 +366,4 @@ return answer
 | 13 | Binary Search | Classic binary search |
 | 14 | Search Insert Position | Binary search (insert position) |
 | 15 | Sqrt(x) | Binary search on the answer |
+| 16 | Find Minimum in Rotated Sorted Array | Binary search on a rotated array |
