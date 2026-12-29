@@ -30,6 +30,7 @@ Add a new pattern here after you learn one.
 | find the biggest / smallest value that satisfies a condition (no array given) | Binary search on the answer |
 ---
 | minimum or search in a rotated sorted array | Binary search, compare mid with right |
+| find a target in a rotated sorted array | Binary search, find the sorted half |
 
 ## 1. Hashing
 
@@ -345,6 +346,31 @@ while left < right:
         right = mid           # minimum is at mid or on the left
 return nums[left]
 ```
+
+### 6.5 Search in a rotated sorted array (find the sorted half)
+- **When:** find a target in a sorted array that was rotated
+- **Idea:** around `mid`, one half is always sorted. Find that half, then check whether the target lies inside its range and discard the other half
+- **Mistakes to avoid:** use `nums[left] <= nums[mid]` (with `=`), and keep the range check strict on the mid side
+- **Problems:** [Search in Rotated Sorted Array](../06_binary_search/medium/search_in_rotated_sorted_array.py)
+
+```python
+left, right = 0, len(nums) - 1
+while left <= right:
+    mid = left + (right - left) // 2
+    if nums[mid] == target:
+        return mid
+    if nums[left] <= nums[mid]:               # left half is sorted
+        if nums[left] <= target < nums[mid]:
+            right = mid - 1
+        else:
+            left = mid + 1
+    else:                                     # right half is sorted
+        if nums[mid] < target <= nums[right]:
+            left = mid + 1
+        else:
+            right = mid - 1
+return -1
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -367,3 +393,4 @@ return nums[left]
 | 14 | Search Insert Position | Binary search (insert position) |
 | 15 | Sqrt(x) | Binary search on the answer |
 | 16 | Find Minimum in Rotated Sorted Array | Binary search on a rotated array |
+| 17 | Search in Rotated Sorted Array | Binary search, find the sorted half |
