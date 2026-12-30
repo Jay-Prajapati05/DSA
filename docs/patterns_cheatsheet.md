@@ -31,7 +31,7 @@ Add a new pattern here after you learn one.
 ---
 | minimum or search in a rotated sorted array | Binary search, compare mid with right |
 | find a target in a rotated sorted array | Binary search, find the sorted half |
-
+| minimum speed / capacity / time so that a task is possible | Binary search on the answer (smallest valid) |
 ## 1. Hashing
 
 ### 1.1 Set: "have I seen this before?"
@@ -371,6 +371,26 @@ while left <= right:
             right = mid - 1
 return -1
 ```
+
+### 6.6 Binary search on the answer (smallest valid value)
+- **When:** find the minimum speed, capacity, or time that makes a task possible (a bigger value never makes it harder)
+- **Idea:** binary search over the range of possible answers. If a value works, save it and try a smaller one; if not, go bigger
+- **Difference from 6.3:** there we searched for the biggest valid value (move `left`); here we search for the smallest valid value (move `right`)
+- **Problems:** [Koko Eating Bananas](../06_binary_search/medium/koko_eating_bananas.py)
+
+```python
+left, right = 1, max(piles)
+answer = right
+while left <= right:
+    mid = left + (right - left) // 2
+    hours = sum((pile + mid - 1) // mid for pile in piles)
+    if hours <= h:            # mid is fast enough
+        answer = mid
+        right = mid - 1       # try a smaller speed
+    else:
+        left = mid + 1
+return answer
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -394,3 +414,4 @@ return -1
 | 15 | Sqrt(x) | Binary search on the answer |
 | 16 | Find Minimum in Rotated Sorted Array | Binary search on a rotated array |
 | 17 | Search in Rotated Sorted Array | Binary search, find the sorted half |
+| 18 | Koko Eating Bananas | Binary search on the answer (smallest valid) |
