@@ -32,6 +32,8 @@ Add a new pattern here after you learn one.
 | minimum or search in a rotated sorted array | Binary search, compare mid with right |
 | find a target in a rotated sorted array | Binary search, find the sorted half |
 | minimum speed / capacity / time so that a task is possible | Binary search on the answer (smallest valid) |
+| reverse a linked list (or part of it) | Linked list: prev / curr / next |
+
 ## 1. Hashing
 
 ### 1.1 Set: "have I seen this before?"
@@ -391,6 +393,27 @@ while left <= right:
         left = mid + 1
 return answer
 ```
+
+---
+
+## 7. Linked List
+
+### 7.1 Reverse a linked list (prev / curr / next)
+- **When:** reverse a linked list, or any part of it
+- **Idea:** flip the arrows one by one in place using three pointers. Save `curr.next` before changing it
+- **Mistakes to avoid:** forgetting to save the next node first, and returning `curr` instead of `prev`
+- **Problems:** [Reverse Linked List](../07_linked_list/easy/reverse_linked_list.py)
+
+```python
+prev = None
+curr = head
+while curr:
+    next_node = curr.next    # save the next node
+    curr.next = prev         # flip the arrow
+    prev = curr              # move prev forward
+    curr = next_node         # move curr forward
+return prev
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -415,3 +438,4 @@ return answer
 | 16 | Find Minimum in Rotated Sorted Array | Binary search on a rotated array |
 | 17 | Search in Rotated Sorted Array | Binary search, find the sorted half |
 | 18 | Koko Eating Bananas | Binary search on the answer (smallest valid) |
+| 19 | Reverse Linked List | Linked list pointer reversal |
