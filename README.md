@@ -91,7 +91,7 @@ python new.py hashing easy two_sum
 | Two Pointers | 1 | 3 | 0 | 4 |
 | Sliding Window | 1 | 3 | 0 | 4 |
 | Binary Search | 3 | 3 | 0 | 6 |
-| Linked List | 0 | 0 | 0 | 0 |
+| Linked List | 1 | 0 | 0 | 1 |
 | Stack / Queue | 0 | 0 | 0 | 0 |
 | Recursion / Backtracking | 0 | 0 | 0 | 0 |
 | Trees | 0 | 0 | 0 | 0 |
@@ -99,7 +99,7 @@ python new.py hashing easy two_sum
 | Graphs | 0 | 0 | 0 | 0 |
 | Dynamic Programming | 0 | 0 | 0 | 0 |
 | Greedy | 0 | 0 | 0 | 0 |
-| **Total** | **14** | **14** | **0** | **28** |
+| **Total** | **15** | **14** | **0** | **29** |
 
 ## 📚 Problem Index
 
@@ -133,6 +133,7 @@ python new.py hashing easy two_sum
 | 26 | [Find Minimum in Rotated Sorted Array](06_binary_search/medium/find_minimum_in_rotated_sorted_array.py) | LeetCode #153 | Medium | Binary Search (Rotated Array) | 2026-12-27 |
 | 27 | [Search in Rotated Sorted Array](06_binary_search/medium/search_in_rotated_sorted_array.py) | LeetCode #33 | Medium | Binary Search (Rotated Array) | 2026-12-29 |
 | 28 | [Koko Eating Bananas](06_binary_search/medium/koko_eating_bananas.py) | LeetCode #875 | Medium | Binary Search on Answer | 2026-12-30 |
+| 29 | [Reverse Linked List](07_linked_list/easy/reverse_linked_list.py) | LeetCode #206 | Easy | Linked List (Pointer Reversal) | 2026-12-31 |
 
 ## 🗺️ Roadmap
 - [x] Week 1: Arrays
