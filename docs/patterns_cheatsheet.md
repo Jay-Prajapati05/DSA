@@ -33,7 +33,7 @@ Add a new pattern here after you learn one.
 | find a target in a rotated sorted array | Binary search, find the sorted half |
 | minimum speed / capacity / time so that a task is possible | Binary search on the answer (smallest valid) |
 | reverse a linked list (or part of it) | Linked list: prev / curr / next |
-
+| merge two sorted linked lists / build a list node by node | Linked list: dummy node |
 ## 1. Hashing
 
 ### 1.1 Set: "have I seen this before?"
@@ -414,6 +414,27 @@ while curr:
     curr = next_node         # move curr forward
 return prev
 ```
+
+### 7.2 Dummy node (build or merge a list)
+- **When:** you build a new list node by node, or merge lists, and the head is not known in advance
+- **Idea:** start with a fake `dummy` node and a `tail` pointer. Attach nodes with `tail.next`, move `tail` forward, and return `dummy.next`
+- **Mistakes to avoid:** returning `dummy` instead of `dummy.next`, forgetting `tail = tail.next`, and forgetting to attach the leftover nodes
+- **Problems:** [Merge Two Sorted Lists](../07_linked_list/easy/merge_two_sorted_lists.py)
+
+```python
+dummy = ListNode()
+tail = dummy
+while list1 and list2:
+    if list1.val <= list2.val:
+        tail.next = list1
+        list1 = list1.next
+    else:
+        tail.next = list2
+        list2 = list2.next
+    tail = tail.next
+tail.next = list1 if list1 else list2
+return dummy.next
+```
 ---
 
 ## 📅 Day-wise Summary
@@ -439,3 +460,4 @@ return prev
 | 17 | Search in Rotated Sorted Array | Binary search, find the sorted half |
 | 18 | Koko Eating Bananas | Binary search on the answer (smallest valid) |
 | 19 | Reverse Linked List | Linked list pointer reversal |
+| 20 | Merge Two Sorted Lists | Linked list dummy node |
